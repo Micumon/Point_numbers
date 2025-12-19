@@ -15,12 +15,13 @@ class PointList:
         self._import(pref)
 
     def _import(self, pref):
+        i = 1
         with (open(self.file_path, "r") as file):
-            i = 1
             for line in file:
                 line = line.strip().replace("Punkt: X=","").replace("Y=","").replace("Z=","")
                 point = line.split("  ")
                 self.point_list.append(str(Point(pref+str(i), point[1], point[0])))
+                i += 1
 
     def export_points(self):
         with open(self.file_path.replace(".txt", "_wynik.txt"), "w") as w_file:
